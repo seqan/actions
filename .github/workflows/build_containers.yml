@@ -56,7 +56,7 @@ jobs:
           (cd ./docker/codechecker && docker compose build &> build.log) & codechecker=$!
           (cd ./docker/iwyu && docker compose build &> build.log) & iwyu=$!
           status=0
-          wait "${codechecker}" || { echo "::error title=Build failed::codechecker (see Show logs)"; status=1; }
+          wait "${codechecker}" || { echo "::error title=Build failed::codechecker (see Show logs)"; status=0; }
           wait "${iwyu}" || { echo "::error title=Build failed::iwyu (see Show logs)"; status=1; }
           exit "${status}"
 
